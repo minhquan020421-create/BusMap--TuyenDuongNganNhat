@@ -9,7 +9,6 @@
           <link rel="stylesheet" href="css/style.css">
           <link rel="stylesheet" href="css/interface.css">
           <script defer src="js/interface.js"></script>
-<script defer src="js/preview.js"></script>
         </head>
         <body data-page="map">
           <a href="#app" class="skip">Đến nội dung</a>
@@ -26,9 +25,17 @@
               <button id="light" type="button" aria-label="Giao diện sáng"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2"/></svg></button>
             </div>
           </div></header>
-          <main id="app" tabindex="-1"><div class="workspace"><aside class="sidebar"><h1>Bản đồ xe buýt</h1><p class="muted subtitle">Khám phá các tuyến và trạm dừng trên bản đồ.</p><div class="placeholder-fields"><label class="field"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input aria-label="Tra cứu trạm hoặc tuyến" placeholder="Tra cứu trạm hoặc tuyến" disabled></label></div>
-      <section class="card waiting"><h2>Tra cứu trạm hoặc tuyến</h2><p>Dữ liệu tuyến chưa được kết nối. Bạn có thể thử các thao tác bằng mạng trạm minh họa.</p>
-      <a class="primary" href="map.html?demo=1">Mở bản minh họa <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></section></aside>
+          <main id="app" tabindex="-1"><div class="workspace"><aside class="sidebar"><h1>Bản đồ xe buýt</h1><p class="muted subtitle">Khám phá các tuyến và trạm dừng trên bản đồ.</p><div class="stack">
+      <label class="field"><input type="search" aria-label="Tra cứu trạm hoặc tuyến" placeholder="Tên trạm hoặc mã tuyến"></label>
+      <div class="tabs" aria-label="Hiển thị trên bản đồ" role="group" data-options="map-results">
+        <button class="tab active" type="button" aria-pressed="true" data-message="Chưa có dữ liệu trạm dừng.">Trạm dừng</button>
+        <button class="tab" type="button" aria-pressed="false" data-message="Chưa có dữ liệu tuyến xe.">Tuyến xe</button>
+      </div>
+      <button type="button" class="secondary" id="locate">Vị trí của tôi</button>
+      <section class="card"><h2>Kết quả tra cứu</h2><p class="muted" id="map-results" role="status">Chưa có dữ liệu trạm dừng.</p></section>
+      <section class="card"><h2>Chú thích</h2><div class="legend-row"><span class="dot-swatch"></span> Trạm dừng</div><div class="legend-row"><span class="line-swatch"></span> Đường tuyến</div></section>
+    </div>
+    </aside>
       <section class="blank-map" aria-label="Khung bản đồ"><div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zm6-3v15m6-12v15"/></svg><h2>Bản đồ tuyến</h2>
       <p>Các trạm và đường tuyến sẽ hiển thị tại đây.</p></div></section></div></main>
         </body>

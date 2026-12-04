@@ -9,7 +9,6 @@
           <link rel="stylesheet" href="css/style.css">
           <link rel="stylesheet" href="css/interface.css">
           <script defer src="js/interface.js"></script>
-<script defer src="js/preview.js"></script>
         </head>
         <body data-page="directions">
           <a href="#app" class="skip">Đến nội dung</a>
@@ -26,9 +25,23 @@
               <button id="light" type="button" aria-label="Giao diện sáng"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2"/></svg></button>
             </div>
           </div></header>
-          <main id="app" tabindex="-1"><div class="workspace"><aside class="sidebar"><h1>Tìm đường đi xe buýt</h1><p class="muted subtitle">Chọn điểm xuất phát và điểm đến cho hành trình.</p><div class="placeholder-fields"><label class="field"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3"/></svg><input aria-label="Trạm xuất phát" placeholder="Trạm xuất phát" disabled></label><label class="field"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><input aria-label="Trạm đến" placeholder="Trạm đến" disabled></label></div>
-      <section class="card waiting"><h2>Lộ trình của bạn</h2><p>Dữ liệu tuyến chưa được kết nối. Bạn có thể thử các thao tác bằng mạng trạm minh họa.</p>
-      <a class="primary" href="directions.html?demo=1">Mở bản minh họa <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></section></aside>
+          <main id="app" tabindex="-1"><div class="workspace"><aside class="sidebar"><h1>Tìm đường đi xe buýt</h1><p class="muted subtitle">Chọn điểm xuất phát và điểm đến cho hành trình.</p><form id="direction-form" class="stack">
+      <label class="field"><input id="from" name="from" aria-label="Trạm xuất phát" placeholder="Trạm xuất phát" maxlength="100" required></label>
+      <button type="button" id="direction-swap" class="secondary">⇅ Hoán đổi hai trạm</button>
+      <label class="field"><input id="to" name="to" aria-label="Trạm đến" placeholder="Trạm đến" maxlength="100" required></label>
+      <button type="submit" class="primary">Tìm đường</button>
+    </form>
+    <section id="result" class="route-result">
+      <h2>Lộ trình của bạn</h2>
+      <p class="muted" id="journey-status" role="status">Đang chờ dữ liệu tuyến.</p>
+      <dl class="journey-metrics"><dt>Quãng đường</dt><dd>— km</dd><dt>Thời gian</dt><dd>— phút</dd><dt>Số lần đổi xe</dt><dd>—</dd></dl>
+      <div class="timeline">
+        <div class="timeline-node"><strong>Trạm lên xe</strong><small>Điểm bắt đầu chặng đầu tiên</small></div>
+        <div class="timeline-node"><strong>Điểm chuyển tuyến</strong><small>Hiển thị khi hành trình cần đổi xe</small></div>
+        <div class="timeline-node"><strong>Trạm xuống xe</strong><small>Điểm cuối hành trình</small></div>
+      </div>
+    </section>
+    </aside>
       <section class="blank-map" aria-label="Khung bản đồ"><div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M5 7v7a5 5 0 0 0 5 5h7M7 5h7a5 5 0 0 1 5 5v3"/></svg><h2>Chi tiết hành trình</h2>
       <p>Lộ trình sẽ xuất hiện sau khi chọn hai trạm.</p></div></section></div></main>
         </body>

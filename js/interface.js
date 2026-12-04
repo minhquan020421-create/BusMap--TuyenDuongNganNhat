@@ -100,18 +100,45 @@
         input.reportValidity();
         return;
       }
-      const items = read('bus-feedback', []);
-      if (Array.isArray(items) && write('bus-feedback', [...items, {text, at: new Date().toISOString()}])) {
-        feedback.reset();
-        counter.textContent = '0 / 1000';
-        status.textContent = 'Đã lưu góp ý trên thiết bị này.';
-      } else status.textContent = 'Trình duyệt chưa lưu được. Nội dung của bạn vẫn ở trong ô góp ý.';
+      status.textContent = 'Nội dung hợp lệ. Chức năng gửi góp ý đang chờ kết nối.';
     });
   }
-  const swap = document.getElementById('home-swap');
+
+  const planner = document.getElementById('direction-form');
+  if (planner) {
+    const params = new URLSearchParams(location.search);
+    for (const name of ['from', 'to']) {
+      planner.elements[name].value = (params.get(name) || '').slice(0, 100);
+    }
+    planner.addEventListener('submit', event => {
+      event.preventDefault();
+      document.getElementById('journey-status').textContent =
+        'Chưa thể tìm lộ trình vì chưa kết nối dữ liệu trạm và tuyến.';
+    });
+  }
+
+  const swap = document.getElementById('home-swap') || document.getElementById('direction-swap');
   if (swap) swap.addEventListener('click', () => {
-    const from = document.getElementById('home-from');
-    const to = document.getElementById('home-to');
+    const {from, to} = swap.form.elements;
     [from.value, to.value] = [to.value, from.value];
+  });
+
+  for (const group of document.querySelectorAll('[data-options]')) {
+    const buttons = group.querySelectorAll('button');
+    const status = document.getElementById(group.dataset.options);
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        for (const option of buttons) {
+          option.classList.toggle('active', option === button);
+          option.setAttribute('aria-pressed', String(option === button));
+        }
+        status.textContent = button.dataset.message;
+      });
+    }
+  }
+
+  document.getElementById('locate')?.addEventListener('click', () => {
+    document.getElementById('map-results').textContent =
+      'Danh sách trạm gần bạn sẽ hiển thị khi chức năng định vị được kết nối.';
   });
 })();

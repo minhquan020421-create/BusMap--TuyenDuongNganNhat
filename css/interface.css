@@ -128,3 +128,14 @@
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0s !important; transition-duration: 0s !important; }
   .news-card:hover, .place-card:hover, .primary:hover { transform: none; }
 }
+
+.hero-search .field input { color: #133126; }
+.hero-search .field input::placeholder { color: #50665a; }
+.journey-metrics { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; margin: 14px 0; }
+.journey-metrics dt { color: var(--muted); }
+.journey-metrics dd { margin: 0; }
+.star-options { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 8px; }
+.star-options label { cursor: pointer; color: var(--text); }
+.star-options input { accent-color: var(--button); }
+.star-options input:checked + span { font-weight: 700; }
+.legend-row .line-swatch { background: var(--accent); }
