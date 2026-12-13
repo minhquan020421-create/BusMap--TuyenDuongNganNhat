@@ -13,9 +13,9 @@ $python = Get-Command python.exe -All -CommandType Application -ErrorAction Sile
     Where-Object { $_.Source -notlike '*\Microsoft\WindowsApps\*' } |
     Select-Object -First 1 -ExpandProperty Source
 if (-not $python) {
-    $python = 'D:\VS CODE\save\tools\Python314\python.exe'
+    $python = (Get-Command py.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty Source)
 }
-if (-not (Test-Path -LiteralPath $python -PathType Leaf)) {
+if (-not $python -or -not (Test-Path -LiteralPath $python -PathType Leaf)) {
     throw 'Python was not found. Add the installed python.exe to PATH and reopen Zed.'
 }
 

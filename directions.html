@@ -1,48 +1,32 @@
-        <!doctype html>
-        <html lang="vi">
-        <head>
-          <meta charset="utf-8">
-          <meta name="viewport" content="width=device-width, initial-scale=1">
-          <meta name="theme-color" content="#081b17">
-          <title>Tìm đường đi xe buýt | BUS ROUTE</title>
-          <link rel="icon" href="data:,">
-          <link rel="stylesheet" href="css/style.css">
-          <link rel="stylesheet" href="css/interface.css">
-          <script defer src="js/interface.js"></script>
-        </head>
-        <body data-page="directions">
-          <a href="#app" class="skip">Đến nội dung</a>
-          <header id="header"><div class="topbar">
-            <a href="index.html" class="brand"><span class="logo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="16" rx="4"/><path d="M4 11h16M8 19v2m8-2v2M8 15h.01M16 15h.01M8 3V1m8 2V1"/></svg></span>BUS ROUTE</a>
-            <nav class="nav" aria-label="Điều hướng chính"><a href="index.html">Trang chủ</a>
-<a href="map.html">Bản đồ xe buýt</a>
-<a href="directions.html" class="active" aria-current="page">Tìm đường</a>
-<a href="routes.html">Tra cứu tuyến</a>
-<a href="info.html">Thông tin</a></nav>
-            <div class="theme">
-              <button id="sound" type="button" aria-label="Âm thanh khi nhấn" aria-pressed="true"></button>
-              <button id="dark" type="button" aria-label="Giao diện tối"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg></button>
-              <button id="light" type="button" aria-label="Giao diện sáng"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2"/></svg></button>
-            </div>
-          </div></header>
-          <main id="app" tabindex="-1"><div class="workspace"><aside class="sidebar"><h1>Tìm đường đi xe buýt</h1><p class="muted subtitle">Chọn điểm xuất phát và điểm đến cho hành trình.</p><form id="direction-form" class="stack">
-      <label class="field"><input id="from" name="from" aria-label="Trạm xuất phát" placeholder="Trạm xuất phát" maxlength="100" required></label>
-      <button type="button" id="direction-swap" class="secondary">⇅ Hoán đổi hai trạm</button>
-      <label class="field"><input id="to" name="to" aria-label="Trạm đến" placeholder="Trạm đến" maxlength="100" required></label>
-      <button type="submit" class="primary">Tìm đường</button>
-    </form>
-    <section id="result" class="route-result">
-      <h2>Lộ trình của bạn</h2>
-      <p class="muted" id="journey-status" role="status">Đang chờ dữ liệu tuyến.</p>
-      <dl class="journey-metrics"><dt>Quãng đường</dt><dd>— km</dd><dt>Thời gian</dt><dd>— phút</dd><dt>Số lần đổi xe</dt><dd>—</dd></dl>
-      <div class="timeline">
-        <div class="timeline-node"><strong>Trạm lên xe</strong><small>Điểm bắt đầu chặng đầu tiên</small></div>
-        <div class="timeline-node"><strong>Điểm chuyển tuyến</strong><small>Hiển thị khi hành trình cần đổi xe</small></div>
-        <div class="timeline-node"><strong>Trạm xuống xe</strong><small>Điểm cuối hành trình</small></div>
-      </div>
-    </section>
-    </aside>
-      <section class="blank-map" aria-label="Khung bản đồ"><div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M5 7v7a5 5 0 0 0 5 5h7M7 5h7a5 5 0 0 1 5 5v3"/></svg><h2>Chi tiết hành trình</h2>
-      <p>Lộ trình sẽ xuất hiện sau khi chọn hai trạm.</p></div></section></div></main>
-        </body>
-        </html>
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tìm đường · BUS ROUTE</title>
+  <link rel="icon" href="assets/logos/favicon.svg">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('bus-route:theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') } catch {}
+  </script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script defer src="js/icons.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/demo.js"></script>
+  <script defer src="js/common.js"></script>
+  <script defer src="js/transport.js"></script>
+  <script defer src="js/editorial.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body data-page="directions">
+  <a class="skip" href="#app">Đến nội dung chính</a>
+  <header id="header"></header>
+  <main id="app" tabindex="-1"></main>
+  <footer id="footer"></footer>
+  <div id="notice" role="status"></div>
+  <noscript>Vui lòng bật JavaScript để xem BUS ROUTE.</noscript>
+</body>
+</html>

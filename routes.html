@@ -1,51 +1,32 @@
-        <!doctype html>
-        <html lang="vi">
-        <head>
-          <meta charset="utf-8">
-          <meta name="viewport" content="width=device-width, initial-scale=1">
-          <meta name="theme-color" content="#081b17">
-          <title>Tra cứu tuyến xe buýt | BUS ROUTE</title>
-          <link rel="icon" href="data:,">
-          <link rel="stylesheet" href="css/style.css">
-          <link rel="stylesheet" href="css/interface.css">
-          <script defer src="js/interface.js"></script>
-        </head>
-        <body data-page="routes">
-          <a href="#app" class="skip">Đến nội dung</a>
-          <header id="header"><div class="topbar">
-            <a href="index.html" class="brand"><span class="logo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="16" rx="4"/><path d="M4 11h16M8 19v2m8-2v2M8 15h.01M16 15h.01M8 3V1m8 2V1"/></svg></span>BUS ROUTE</a>
-            <nav class="nav" aria-label="Điều hướng chính"><a href="index.html">Trang chủ</a>
-<a href="map.html">Bản đồ xe buýt</a>
-<a href="directions.html">Tìm đường</a>
-<a href="routes.html" class="active" aria-current="page">Tra cứu tuyến</a>
-<a href="info.html">Thông tin</a></nav>
-            <div class="theme">
-              <button id="sound" type="button" aria-label="Âm thanh khi nhấn" aria-pressed="true"></button>
-              <button id="dark" type="button" aria-label="Giao diện tối"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg></button>
-              <button id="light" type="button" aria-label="Giao diện sáng"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2"/></svg></button>
-            </div>
-          </div></header>
-          <main id="app" tabindex="-1"><div class="workspace route-layout"><aside class="sidebar"><h1>Tra cứu tuyến xe buýt</h1><p class="muted subtitle">Xem thứ tự trạm theo chiều đi và chiều về.</p><div class="stack">
-      <label class="field"><input type="search" aria-label="Tìm tuyến" placeholder="Mã tuyến hoặc tên tuyến"></label>
-      <section class="card"><h2>Danh sách tuyến</h2><p class="muted">Đang chờ dữ liệu tuyến xe.</p></section>
-    </div>
-    </aside>
-    <section class="detail-panel stack" aria-label="Chi tiết tuyến">
-      <h2>Thông tin tuyến</h2>
-      <dl class="journey-metrics"><dt>Điểm đầu</dt><dd>—</dd><dt>Điểm cuối</dt><dd>—</dd><dt>Giá vé</dt><dd>—</dd><dt>Giờ hoạt động</dt><dd>—</dd></dl>
-      <div class="tabs" role="group" aria-label="Chiều di chuyển" data-options="stops-status">
-        <button type="button" class="tab active" aria-pressed="true" data-message="Đang chờ danh sách trạm lượt đi.">Lượt đi</button>
-        <button type="button" class="tab" aria-pressed="false" data-message="Đang chờ danh sách trạm lượt về.">Lượt về</button>
-      </div>
-      <p id="stops-status" class="muted" role="status">Đang chờ danh sách trạm lượt đi.</p>
-      <fieldset class="card"><legend>Đánh giá tuyến</legend><div class="star-options">        <label><input type="radio" name="stars" value="1" aria-label="1 sao"><span aria-hidden="true">1 ★</span></label>
-        <label><input type="radio" name="stars" value="2" aria-label="2 sao"><span aria-hidden="true">2 ★</span></label>
-        <label><input type="radio" name="stars" value="3" aria-label="3 sao"><span aria-hidden="true">3 ★</span></label>
-        <label><input type="radio" name="stars" value="4" aria-label="4 sao"><span aria-hidden="true">4 ★</span></label>
-        <label><input type="radio" name="stars" value="5" aria-label="5 sao"><span aria-hidden="true">5 ★</span></label>
-      </div><small>Chọn thử số sao trong bản giao diện.</small></fieldset>
-    </section>
-      <section class="blank-map" aria-label="Khung bản đồ"><div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="16" rx="4"/><path d="M4 11h16M8 19v2m8-2v2M8 15h.01M16 15h.01M8 3V1m8 2V1"/></svg><h2>Bản đồ tuyến</h2>
-      <p>Các trạm và đường tuyến sẽ hiển thị tại đây.</p></div></section></div></main>
-        </body>
-        </html>
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tuyến xe · BUS ROUTE</title>
+  <link rel="icon" href="assets/logos/favicon.svg">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('bus-route:theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') } catch {}
+  </script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script defer src="js/icons.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/demo.js"></script>
+  <script defer src="js/common.js"></script>
+  <script defer src="js/transport.js"></script>
+  <script defer src="js/editorial.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body data-page="routes">
+  <a class="skip" href="#app">Đến nội dung chính</a>
+  <header id="header"></header>
+  <main id="app" tabindex="-1"></main>
+  <footer id="footer"></footer>
+  <div id="notice" role="status"></div>
+  <noscript>Vui lòng bật JavaScript để xem BUS ROUTE.</noscript>
+</body>
+</html>
